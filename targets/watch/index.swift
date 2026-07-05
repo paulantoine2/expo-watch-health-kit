@@ -1,9 +1,9 @@
 import SwiftUI
 
-// MARK: - App Entry Point
-
 @main
 struct WatchApp: App {
+    @WKExtensionDelegateAdaptor(ExtensionDelegate.self) private var extensionDelegate
+
     var body: some Scene {
         WindowGroup {
             ContentView()

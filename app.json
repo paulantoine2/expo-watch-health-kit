@@ -8,7 +8,11 @@
     "scheme": "topwodwatchworkouttest",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "entitlements": {
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.access": []
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -33,7 +37,14 @@
           "imageWidth": 76
         }
       ],
-      "@bacons/apple-targets"
+      "@bacons/apple-targets",
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "Allow $(PRODUCT_NAME) to read workout metrics from Health.",
+          "NSHealthUpdateUsageDescription": "Allow $(PRODUCT_NAME) to start workouts on your Apple Watch."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
